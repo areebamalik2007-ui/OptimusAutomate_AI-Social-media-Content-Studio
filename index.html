@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Media Content Studio</title>
+    <meta name="description" content="Create High-Quality Social Media Content with AI">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Landing Page View -->
+    <div id="landing-view" class="view active">
+        <nav class="landing-nav">
+            <div class="logo">
+                <i data-lucide="sparkles"></i> AI Content Studio
+            </div>
+            <button class="btn btn-primary" onclick="app.switchView('dashboard-view')">Go to Dashboard</button>
+        </nav>
+        
+        <header class="hero">
+            <div class="hero-content">
+                <h1>Create High-Quality Social Media Content with AI</h1>
+                <p>Generate posts, captions, hashtags, and entire content calendars in seconds using advanced AI tailored for your brand.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="app.switchView('dashboard-view', 'post-generator')">Generate Post</button>
+                    <button class="btn btn-outline btn-lg" onclick="app.switchView('dashboard-view', 'content-calendar')">Create Content Calendar</button>
+                </div>
+            </div>
+            <div class="hero-bg-effect"></div>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="linkedin"></i></div>
+                <h3>LinkedIn Post Generator</h3>
+                <p>Professional content tailored for B2B engagement.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="twitter"></i></div>
+                <h3>Twitter/X Generator</h3>
+                <p>Snappy, viral-ready threads and tweets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="instagram"></i></div>
+                <h3>Instagram Caption Generator</h3>
+                <p>Engaging captions with optimal hashtags.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="calendar"></i></div>
+                <h3>Content Calendar Generator</h3>
+                <p>Plan up to 30 days of consistent content.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="wand-2"></i></div>
+                <h3>Content Refiner</h3>
+                <p>Easily tweak length, tone, and emojis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i data-lucide="hash"></i></div>
+                <h3>AI Hashtag Generator</h3>
+                <p>Discover trending hashtags for maximum reach.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sparkles"></i> AI Studio
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard-home" onclick="app.switchModule('dashboard-home')">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </button>
+                <button class="nav-item" data-target="post-generator" onclick="app.switchModule('post-generator')">
+                    <i data-lucide="pen-tool"></i> Post Generator
+                </button>
+                <button class="nav-item" data-target="content-calendar" onclick="app.switchModule('content-calendar')">
+                    <i data-lucide="calendar-days"></i> Content Calendar
+                </button>
+                <button class="nav-item" data-target="content-history" onclick="app.switchModule('content-history')">
+                    <i data-lucide="history"></i> Content History
+                </button>
+                <button class="nav-item" data-target="analytics" onclick="app.switchModule('analytics')">
+                    <i data-lucide="bar-chart-3"></i> Analytics
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-title" id="current-module-title">Dashboard</div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563EB&color=fff" alt="User" class="avatar">
+                </div>
+            </header>
+
+            <div class="workspace-area">
+                
+                <!-- Dashboard Home -->
+                <div id="dashboard-home" class="module active">
+                    <div class="welcome-banner">
+                        <h2>Welcome back!</h2>
+                        <p>What would you like to create today?</p>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="action-card" onclick="app.switchModule('post-generator')">
+                            <div class="icon-wrapper"><i data-lucide="plus-circle"></i></div>
+                            <h3>New Post</h3>
+                        </div>
+                        <div class="action-card" onclick="app.switchModule('content-calendar')">
+                            <div class="icon-wrapper"><i data-lucide="calendar"></i></div>
+                            <h3>New Calendar</h3>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="empty-state">
+                            <i data-lucide="inbox"></i>
+                            <p>No recent activity yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post Generator Module -->
+                <div id="post-generator" class="module">
+                    <div class="split-layout">
+                        <!-- Input Side -->
+                        <div class="input-panel card">
+                            <h3>Configure Post</h3>
+                            <div class="form-group">
+                                <label>Platform</label>
+                                <select id="pg-platform">
+                                    <option value="LinkedIn">LinkedIn</option>
+                                    <option value="Twitter/X">Twitter/X</option>
+                                    <option value="Instagram">Instagram</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Topic / Keyword</label>
+                                <input type="text" id="pg-topic" placeholder="e.g. Future of AI in SaaS">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Name</label>
+                                <input type="text" id="pg-brand" placeholder="Your Brand">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand / Product Description</label>
+                                <textarea id="pg-desc" rows="3" placeholder="Briefly describe your offering..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Target Audience</label>
+                                <input type="text" id="pg-audience" placeholder="e.g. Marketing Professionals">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Tone</label>
+                                    <select id="pg-tone">
+                                        <option>Professional</option>
+                                        <option>Casual</option>
+                                        <option>Promotional</option>
+                                        <option>Educational</option>
+                                        <option>Friendly</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Length</label>
+                                    <select id="pg-length">
+                                        <option>Short</option>
+                                        <option>Medium</option>
+                                        <option>Long</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Goal</label>
+                                    <select id="pg-goal">
+                                        <option>Engagement</option>
+                                        <option>Awareness</option>
+                                        <option>Promotion</option>
+                                        <option>Education</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-full mt-4" id="btn-generate-post" onclick="app.generatePost()">
+                                <i data-lucide="zap"></i> Generate Post
+                            </button>
+                        </div>
+
+                        <!-- Output Side -->
+                        <div class="output-panel card">
+                            <div class="output-header">
+                                <h3>Generated Result</h3>
+                                <div class="output-actions">
+                                    <button class="btn btn-icon" title="Copy" onclick="app.copyOutput()"><i data-lucide="copy"></i></button>
+                                    <button class="btn btn-icon" title="Download" onclick="alert('Download started')"><i data-lucide="download"></i></button>
+                                </div>
+                            </div>
+                            
+                            <div id="pg-loading" class="loading-state hidden">
+                                <div class="spinner"></div>
+                                <p>AI is crafting your content...</p>
+                            </div>
+
+                            <div id="pg-result" class="result-content hidden">
+                                <div class="post-text" id="pg-output-text"></div>
+                                <div class="hashtags" id="pg-output-tags"></div>
+                                <div class="meta-info">
+                                    <span id="pg-char-count">0 chars</span>
+                                </div>
+                                
+                                <div class="refiner-section mt-4">
+                                    <h4>Content Refiner</h4>
+                                    <div class="refiner-chips">
+                                        <button class="chip" onclick="app.refinePost('shorter')">Make Shorter</button>
+                                        <button class="chip" onclick="app.refinePost('longer')">Make Longer</button>
+                                        <button class="chip" onclick="app.refinePost('professional')">More Professional</button>
+                                        <button class="chip" onclick="app.refinePost('engaging')">More Engaging</button>
+                                        <button class="chip" onclick="app.refinePost('add_emoji')">+ Emojis</button>
+                                        <button class="chip" onclick="app.refinePost('remove_emoji')">- Emojis</button>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex gap-2">
+                                     <button class="btn btn-outline flex-1" onclick="app.generatePost()"><i data-lucide="refresh-cw"></i> Regenerate</button>
+                                </div>
+                            </div>
+
+                            <div id="pg-empty" class="empty-state">
+                                <i data-lucide="file-text"></i>
+                                <p>Fill the form and click generate to see results here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Calendar Module -->
+                <div id="content-calendar" class="module">
+                     <div class="split-layout">
+                        <div class="input-panel card">
+                            <h3>Generate Calendar</h3>
+                            <div class="form-group">
+                                <label>Brand Name</label>
+                                <input type="text" id="cal-brand" placeholder="Your Brand">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand Description</label>
+                                <textarea id="cal-desc" rows="3" placeholder="What does your brand do?"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration</label>
+                                <select id="cal-duration">
+                                    <option value="7">7 Days</option>
+                                    <option value="15">15 Days</option>
+                                    <option value="30">30 Days</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary w-full mt-4" onclick="app.generateCalendar()">
+                                <i data-lucide="calendar"></i> Generate Calendar
+                            </button>
+                        </div>
+                        <div class="output-panel card" style="overflow-x: auto;">
+                            <h3>Content Calendar</h3>
+                            <div id="cal-loading" class="loading-state hidden">
+                                <div class="spinner"></div>
+                                <p>Planning your strategy...</p>
+                            </div>
+                            <div id="cal-result" class="hidden mt-4">
+                                <table class="calendar-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Day</th>
+                                            <th>Content Type</th>
+                                            <th>Idea / Topic</th>
+                                            <th>Posting Suggestion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cal-table-body">
+                                        <!-- Rows generated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="cal-empty" class="empty-state">
+                                <i data-lucide="calendar-clock"></i>
+                                <p>Your generated calendar will appear here.</p>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+
+                <!-- Analytics Module -->
+                <div id="analytics" class="module">
+                    <div class="analytics-grid">
+                        <div class="card stat-card">
+                            <div class="stat-header">
+                                <h3>Readability Score</h3>
+                                <i data-lucide="book-open"></i>
+                            </div>
+                            <div class="stat-value">92<span class="stat-suffix">/100</span></div>
+                            <div class="stat-trend positive">+5% this week</div>
+                            <div class="progress-bar"><div class="fill" style="width: 92%"></div></div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-header">
+                                <h3>Engagement Potential</h3>
+                                <i data-lucide="trending-up"></i>
+                            </div>
+                            <div class="stat-value">88<span class="stat-suffix">/100</span></div>
+                            <div class="stat-trend positive">+12% this week</div>
+                            <div class="progress-bar"><div class="fill" style="width: 88%; background: var(--accent);"></div></div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-header">
+                                <h3>Professionalism Score</h3>
+                                <i data-lucide="briefcase"></i>
+                            </div>
+                            <div class="stat-value">95<span class="stat-suffix">/100</span></div>
+                            <div class="stat-trend neutral">Stable</div>
+                            <div class="progress-bar"><div class="fill" style="width: 95%; background: var(--success);"></div></div>
+                        </div>
+                    </div>
+                    <div class="card mt-4">
+                        <h3>Performance Over Time (Mock)</h3>
+                        <div class="mock-chart">
+                            <!-- Visual placeholder for a chart -->
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 30%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 50%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content History -->
+                <div id="content-history" class="module">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3>Saved Content</h3>
+                            <div class="search-box">
+                                <i data-lucide="search"></i>
+                                <input type="text" placeholder="Search history...">
+                            </div>
+                        </div>
+                        <div class="history-list" id="history-list">
+                            <!-- Populated via JS -->
+                            <div class="empty-state">
+                                <i data-lucide="clock"></i>
+                                <p>Your generated posts will be saved here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Removed Settings Module -->
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
